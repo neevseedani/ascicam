@@ -1,0 +1,28 @@
+[package]
+name = "ascicam"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+description = "Live webcam to ASCII / truecolor in the terminal"
+readme = "README.md"
+keywords = ["ascii", "terminal", "webcam", "camera"]
+categories = ["command-line-utilities", "multimedia::video"]
+default-run = "ascicam"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.28"
+
+[[bin]]
+name = "ascicam"
+path = "src/main.rs"
+
+[[bin]]
+name = "ascicam-bench"
+path = "src/bin/bench.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
